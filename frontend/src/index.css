@@ -1,0 +1,253 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Design tokens — "Modern Fintech" ───────────────────────────────────
+   Use these in new code. Dark is the default; light overrides below.     */
+:root {
+  --bg: #0B0D12;
+  --surface: #141821;
+  --surface-2: #1C2130;
+  --surface-3: #252B3B;
+  --border: #252B38;
+  --border-strong: #343B4C;
+
+  --text: #F2F4F8;
+  --muted: #A1AABB;
+  --faint: #7D879A;
+
+  --accent: #6E8BFF;
+  --accent-hover: #8AA1FF;
+  --accent-soft: rgba(110, 139, 255, 0.16);
+  --on-accent: #FFFFFF;
+
+  --pos: #4ADE9A;
+  --pos-soft: rgba(74, 222, 154, 0.14);
+  --neg: #FF7A7A;
+  --neg-soft: rgba(255, 122, 122, 0.14);
+  --warn: #F5B84B;
+  --warn-soft: rgba(245, 184, 75, 0.14);
+  --info: #5CC8F2;
+  --info-soft: rgba(92, 200, 242, 0.14);
+  --violet: #B79CFF;
+  --violet-soft: rgba(183, 156, 255, 0.14);
+  --pink: #FF8FC2;
+  --pink-soft: rgba(255, 143, 194, 0.14);
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 22px;
+  --radius-pill: 999px;
+
+  --shadow-pop: 0 12px 32px rgba(0, 0, 0, 0.45);
+  --overlay: rgba(5, 7, 12, 0.6);
+
+  --font-sans: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --bg: #F4F6FA;
+  --surface: #FFFFFF;
+  --surface-2: #F0F2F7;
+  --surface-3: #E6EAF2;
+  --border: #E3E7EF;
+  --border-strong: #CDD3DF;
+
+  --text: #0D1220;
+  --muted: #596377;
+  --faint: #6B7487;
+
+  --accent: #3A5BFF;
+  --accent-hover: #2445E6;
+  --accent-soft: rgba(58, 91, 255, 0.10);
+  --on-accent: #FFFFFF;
+
+  --pos: #0B7F49;
+  --pos-soft: rgba(11, 127, 73, 0.10);
+  --neg: #C8312E;
+  --neg-soft: rgba(200, 49, 46, 0.09);
+  --warn: #9A5B00;
+  --warn-soft: rgba(196, 122, 0, 0.12);
+  --info: #0A6E9C;
+  --info-soft: rgba(10, 110, 156, 0.10);
+  --violet: #6A3FD6;
+  --violet-soft: rgba(106, 63, 214, 0.10);
+  --pink: #B5306F;
+  --pink-soft: rgba(181, 48, 111, 0.09);
+
+  --shadow-pop: 0 12px 32px rgba(13, 18, 32, 0.14);
+  --overlay: rgba(13, 18, 32, 0.35);
+
+  color-scheme: light;
+}
+
+/* ── Legacy aliases ─────────────────────────────────────────────────────
+   Older components still reference the terminal-era names. They now map
+   onto the tokens above so everything follows the theme. Prefer the new
+   names in new code.                                                     */
+:root, [data-theme="light"] {
+  --bg-page: var(--bg);
+  --bg-surface: var(--surface);
+  --bg-brand: var(--surface);
+  --bg-panel: var(--surface);
+  --bg-card: var(--surface);
+  --bg-active: var(--accent-soft);
+  --bg-hover: var(--surface-2);
+  --bg-ai: var(--surface);
+  --bg-ai-head: var(--surface);
+  --bg-ai-msg: var(--surface-2);
+  --bg-ai-selected: var(--accent-soft);
+  --bg-ai-hover: var(--surface-2);
+  --bg-amber: var(--warn-soft);
+  --bg-danger: var(--neg-soft);
+  --bg-dropdown: var(--surface-2);
+  --bg-plaid-badge: var(--pos-soft);
+  --bg-sync: var(--pos-soft);
+  --bar-track: var(--surface-2);
+
+  --border-default: var(--border);
+  --border-subtle: var(--border);
+  --border-brand: var(--border-strong);
+  --border-active: var(--accent);
+  --border-ai: var(--border);
+  --border-amber: var(--warn-soft);
+  --border-red: var(--neg-soft);
+
+  --text-primary: var(--text);
+  --text-muted: var(--muted);
+  --text-ghost: var(--faint);
+  --text-white: #FFFFFF;
+  --text-disabled: var(--faint);
+
+  --green: var(--pos);
+  --green-dark: var(--pos);
+  --red: var(--neg);
+  --red-dark: var(--neg);
+  --amber: var(--warn);
+  --amber-dark: var(--warn);
+  --amber-nav: var(--accent);
+  --amber-disabled: var(--faint);
+  --blue: var(--accent);
+  --green-deep: var(--pos-soft);
+  --amber-deep: var(--warn-soft);
+  --red-deep: var(--neg-soft);
+
+  --cat-housing-bg: var(--violet-soft);
+  --cat-housing-border: transparent;
+  --cat-housing-text: var(--violet);
+  --cat-food-bg: var(--warn-soft);
+  --cat-food-border: transparent;
+  --cat-food-text: var(--warn);
+  --cat-shopping-text: var(--pink);
+  --cat-transport-bg: var(--accent-soft);
+  --cat-transport-border: transparent;
+  --cat-health-bg: var(--pink-soft);
+  --cat-health-border: transparent;
+  --cat-health-text: var(--pink);
+  --cat-travel-bg: var(--info-soft);
+  --cat-travel-border: transparent;
+  --cat-travel-text: var(--info);
+  --cat-neutral-bg: var(--surface-2);
+  --cat-fees-bg: var(--neg-soft);
+  --cat-fees-border: transparent;
+}
+
+/* ── Base ───────────────────────────────────────────────────────────── */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+input, textarea, select, button {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+input::placeholder, textarea::placeholder {
+  color: var(--faint);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: none;
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+a {
+  color: var(--accent);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--faint);
+}
+
+/* Recharts theme overrides */
+.recharts-cartesian-grid-horizontal line,
+.recharts-cartesian-grid-vertical line {
+  stroke: var(--border) !important;
+}
+
+.recharts-text {
+  fill: var(--muted);
+  font-size: 12px;
+}
+
+/* Hide scrollbars on horizontal chip rows */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* ── Mobile ─────────────────────────────────────────────────────────── */
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (max-width: 768px) {
+  /* iOS zooms the page when focusing inputs under 16px */
+  input, textarea, select {
+    font-size: 16px !important;
+  }
+
+  button, a {
+    -webkit-tap-highlight-color: transparent;
+  }
+}

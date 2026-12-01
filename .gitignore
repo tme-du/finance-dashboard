@@ -1,0 +1,31 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.db
+
+# Environment
+.env
+.env.local
+
+# Node
+node_modules/
+
+# Build artifacts
+build/
+dist/
+
+# Runtime
+.pids
+
+# OS
+.DS_Store
+
+# LLC compliance records (private: company documents, register, log)
+llc/data/
+llc/documents/
+llc/log.md
+
+# Personal tax records (private)
+personal/
